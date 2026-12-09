@@ -1,0 +1,14 @@
+PROJECT_NAME = "MediaList"
+PROJECT_BRIEF = "Media list application source documentation"
+OUTPUT_DIRECTORY = Documentation/generated
+INPUT = .
+FILE_PATTERNS = *.h *.hpp *.cpp
+RECURSIVE = YES
+EXCLUDE = Backend/third_party/pugixml Documentation/generated
+INCLUDE_PATH = Backend/third_party/pugixml/src
+EXTRACT_ALL = YES
+GENERATE_HTML = YES
+GENERATE_LATEX = NO
+HAVE_DOT = NO
+WARN_IF_UNDOCUMENTED = NO
+QUIET = YES

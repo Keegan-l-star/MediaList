@@ -1,6 +1,6 @@
 ## Compiler and flags
 CXX := g++
-CXXFLAGS := -std=c++17 -g
+CXXFLAGS := -std=c++17 -g -I Backend/third_party/pugixml/src
 
 ## Output executables
 TARGET := test
@@ -32,7 +32,7 @@ $(MAIN): List.o $(COMMON_OBJS)
 all: $(TARGET) $(MAIN)
 
 # Convenience targets
-.PHONY: all Testing run vt gdb clean desktop
+.PHONY: all Testing run vt gdb clean desktop docs
 
 Testing: $(TARGET)
 
@@ -47,6 +47,9 @@ desktop: $(MAIN)
 	@echo 'Terminal=false' >> MediaList.desktop
 	@chmod +x MediaList.desktop
 	@echo "Created MediaList.desktop - you can double-click it to run the program"
+
+docs:
+	doxygen Documentation/Doxyfile
 
 vt: $(TARGET)
 	$(VAL) $(VGFLAGS) ./$(TARGET) $(ARGS)
