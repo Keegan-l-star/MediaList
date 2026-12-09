@@ -13,7 +13,6 @@ class Media{
     public:
         Media(std::string title, std::unordered_map<std::string, int> collective, Category* category);
         ~Media();
-        bool remove();
         bool setTitle(std::string title);
         void updateCollection(std::string key, int newVal);
         bool removeCollection(std::string key);
